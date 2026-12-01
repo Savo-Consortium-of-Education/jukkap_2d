@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://co1l2pxeui3ag" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://1d17snjg5cx8" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cw0sm0id8yump" path="res://scenes/platform.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://c0ffmepca1ik6" path="res://scenes/coin.tscn" id="4_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -49,8 +50,11 @@ texture = ExtResource("2_yqjtg")
 8:1/0 = 0
 8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:2/0 = 0
 0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:2/0 = 0
@@ -68,8 +72,11 @@ texture = ExtResource("2_yqjtg")
 7:2/0 = 0
 8:2/0 = 0
 9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -6.830233, 8, 0.5405226, -8, -1.1301823)
 10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.8474655, 8, -5.945742, 8, 1.0319061, -8, 1.1301823)
 11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6.8302326, 8, -8, 8, -1.1301823, -8, 0.44224548)
 0:3/0 = 0
 1:3/0 = 0
 2:3/0 = 0
@@ -215,10 +222,13 @@ layer_0/tile_data = PackedInt32Array(655366, 0, 0, 655367, 0, 0, 786437, 0, 0, 7
 
 [node name="player" parent="." unique_id=1599347115 instance=ExtResource("1_uwrxv")]
 position = Vector2(111, 160)
+collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2109379857]
 position = Vector2(0, -6)
 zoom = Vector2(4, 4)
+limit_bottom = 230
+limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="Platform" parent="." unique_id=410542247 instance=ExtResource("3_lnu2h")]
@@ -230,3 +240,18 @@ position = Vector2(448, 165)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platform2" unique_id=535914789]
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
+
+[node name="Coin" parent="." unique_id=39548726 instance=ExtResource("4_lbhrr")]
+position = Vector2(153, 181)
+
+[node name="Coin2" parent="." unique_id=1367647186 instance=ExtResource("4_lbhrr")]
+position = Vector2(296, 182)
+
+[node name="Coin3" parent="." unique_id=1646216967 instance=ExtResource("4_lbhrr")]
+position = Vector2(312, 182)
+
+[node name="Coin4" parent="." unique_id=1340714297 instance=ExtResource("4_lbhrr")]
+position = Vector2(184, 68)
+
+[node name="Coin5" parent="." unique_id=1882853445 instance=ExtResource("4_lbhrr")]
+position = Vector2(582, 145)
